@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robotic Logic Swarm Simulator</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #0d1117;
+            color: #c9d1d9;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        #controls {
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        #controls label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #c9d1d9;
+        }
+
+        canvas {
+            border: 1px solid #c9d1d9;
+        }
+
+        button {
+            padding: 8px 16px;
+            border: none;
+            background-color: #388bfd;
+            color: white;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background-color: #2a82d7;
+        }
+
+        input, select {
+            padding: 4px;
+            border-radius: 5px;
+            border: 1px solid #c9d1d9;
+            background-color: #161b22;
+            color: #c9d1d9;
+        }
+
+        .value-display {
+            margin-top: 5px;
+            font-size: 14px;
+            color: #8b949e;
+        }
+    </style>
+</head>
+<body>
+    <div id="controls">
+        <button id="startButton">Start Simulation</button>
+        <button id="stopButton">Stop Simulation</button>
+
+        <label>
+            Speed:
+            <input id="speedInput" type="number" min="0.1" max="5" step="0.1" value="1.0">
+            <div id="speed-val" class="value-display">1.0</div>
+        </label>
+
+        <label>
+            Population:
+            <input id="populationInput" type="number" min="1" max="100" value="10">
+            <div id="population-val" class="value-display">10</div>
+        </label>
+
+        <label>
+            Scenario:
+            <select id="scenarioDropdown">
+                <option value="default">Default</option>
+                <option value="cluster">Cluster Behavior</option>
+                <option value="spread">Spread Formation</option>
+            </select>
+        </label>
+    </div>
+
+    <canvas id="simulationCanvas" width="800" height="600"></canvas>
+
+    <script src="src/js/utils.js"></script>
+    <script src="src/js/visualization.js"></script>
+    <script src="src/js/index.js"></script>
+</body>
+</html>
